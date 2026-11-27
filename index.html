@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TempMail - Disposable Email</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📧 TempMail</h1>
+            <p class="subtitle">Disposable email for OTP & verification</p>
+        </header>
+
+        <!-- Address Section -->
+        <section class="address-section">
+            <div class="address-box">
+                <span id="email-address">Loading...</span>
+                <button id="copy-btn" class="btn btn-primary" title="Copy address">
+                    📋 Copy
+                </button>
+            </div>
+            <div class="actions">
+                <button id="new-address-btn" class="btn btn-secondary">🔄 New Address</button>
+                <button id="delete-btn" class="btn btn-danger">🗑️ Delete Inbox</button>
+            </div>
+        </section>
+
+        <!-- Inbox Section -->
+        <section class="inbox-section">
+            <div class="inbox-header">
+                <h2>Inbox</h2>
+                <div class="refresh-status" id="refresh-status">
+                    <span class="spinner hidden"></span>
+                    <span id="status-text">Checking...</span>
+                </div>
+            </div>
+
+            <div id="message-list" class="message-list">
+                <div class="empty-state">
+                    <p>No messages yet. Wait for emails to arrive.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Message Detail Modal -->
+        <div id="message-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-subject">Subject</h3>
+                    <button id="close-modal" class="btn-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="message-meta">
+                        <span id="modal-from">From: </span>
+                        <span id="modal-date">Date: </span>
+                    </div>
+                    <div id="otp-container" class="otp-container hidden">
+                        <div class="otp-code" id="otp-code"></div>
+                        <button id="copy-otp-btn" class="btn btn-success">📋 Copy OTP</button>
+                    </div>
+                    <div id="message-body" class="message-body"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p><strong>Terms & Privacy:</strong> For legal use only. Data is not stored by this site. 
+            Messages are hosted on third-party servers. Clear your browser data to delete local tokens.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
